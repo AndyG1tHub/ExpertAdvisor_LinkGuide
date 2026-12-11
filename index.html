@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f46b32">
+  <meta name="description" content="MT4 / MT5 安装、账户登录与 EA 连接的图文操作步骤。">
+  <title>MT 连接 EA · Wisuno 操作指南</title>
+  <link rel="stylesheet" href="css/styles.css?v=20261211-simple">
+  <script defer src="data/images.js?v=20261211-simple"></script>
+  <script defer src="data/guide.js?v=20261211-simple"></script>
+  <script defer src="js/app.js?v=20261211-simple"></script>
+</head>
+<body>
+  <a class="skip-link" href="#guide">跳到操作步骤</a>
+  <header class="topbar">
+    <a class="brand" href="#main-content" aria-label="Wisuno 操作指南">
+      <svg class="brand-mark" viewBox="0 0 46 32" aria-hidden="true"><path d="M8 3h12L9 25H0L8 3Zm16 0h13L24 29H11L24 3Zm15 0h7L33 29h-7L39 3Z" fill="currentColor"/></svg>
+      <span>Wisuno</span><span class="brand-section">操作指南</span>
+    </a>
+  </header>
+
+  <main id="main-content">
+      <header class="page-heading">
+        <h1>MT 连接 EA</h1>
+        <p>从软件安装、账户登录到 EA 设置，按步骤操作。</p>
+      </header>
+
+      <section class="environment" aria-label="选择教程环境">
+        <div class="picker-row"><span>系统</span><div class="segmented" id="platform-picker" role="group" aria-label="操作系统"></div></div>
+        <div class="picker-row"><span>版本</span><div class="segmented" id="version-picker" role="group" aria-label="MT 版本"></div></div>
+      </section>
+
+      <nav class="chapter-nav" id="chapter-nav" aria-label="教程章节"></nav>
+
+      <section id="guide" class="guide-section" aria-labelledby="guide-title" tabindex="-1">
+        <div class="guide-heading"><h2 id="guide-title">连接 EA</h2><span id="route-label"></span></div>
+        <p class="chapter-intro" id="chapter-intro"></p>
+        <div class="guide-layout" id="guide-layout">
+          <div class="steps-panel">
+            <ol class="step-list" id="step-list"></ol>
+          </div>
+          <article class="instruction-panel" id="instruction-panel" aria-live="polite"></article>
+        </div>
+      </section>
+
+  </main>
+
+  <dialog class="image-dialog" id="image-dialog" aria-label="截图大图"><div class="image-dialog-toolbar"><span id="image-caption"></span><button type="button" id="image-close" aria-label="关闭大图">关闭</button></div><div class="image-dialog-body"><img id="lightbox-image" alt=""></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <noscript><div class="noscript">请开启浏览器的 JavaScript，以使用分支切换和操作步骤。</div></noscript>
+</body>
+</html>
