@@ -3,7 +3,7 @@
  * images 中的 id 对应原截图编号，例如 "3.4.1" 对应 assets/screenshots/3.4.1.png。
  * 尚未补图的编号可以先保留，页面会自动显示待补充位置。
  * paragraphs 是普通文字；paragraphsByVersion 是分版本正文；help 是排查说明。
- * help 中的 open: true 表示默认展开，避免原文解释被隐藏。
+ * help 默认折叠；需要默认展开的单项可设置 open: true。
  * platforms 中 ready 表示该平台已有教程；新增分支的格式见本目录外的 README.md。
  */
 window.MT_GUIDE = {
@@ -84,7 +84,7 @@ window.MT_GUIDE = {
               images: [{ id: "3.3", caption: "在导航的“EA 交易”列表中右键刷新" }],
               help: [{
                 title: "如果左侧没有“导航”窗口",
-                open: true,
+                open: false,
                 text: "如果左侧没有“导航”，在“显示”菜单中勾选打开。截图中的菜单项名称为“导航器”（截图 3.3.1）。",
                 images: [{ id: "3.3.1", caption: "在“显示”菜单中打开导航器" }]
               }]
@@ -96,13 +96,13 @@ window.MT_GUIDE = {
               help: [
                 {
                   title: "如果右侧“交易品种”没有黄金",
-                  open: true,
+                  open: false,
                   text: "如果右侧“交易品种”没有黄金，打开“显示”中的“交易产品列表”，在“交易品种”中找到“Metal”下的“XAUUSD”，并设为显示。截图中对应的名称为“交易品种列表”和“Metals”（截图 3.3.2）。",
                   images: [{ id: "3.3.2", caption: "在 Metals 分类中显示黄金 XAUUSD" }]
                 },
                 {
                   title: "如果没有“交易品种”窗口",
-                  open: true,
+                  open: false,
                   text: "如果没有“交易品种”窗口，同样在“显示”菜单中打开。截图中对应的菜单项为“市场报价”（截图 3.3.3）。",
                   images: [{ id: "3.3.3", caption: "在“显示”菜单中打开市场报价" }]
                 }
@@ -151,7 +151,7 @@ window.MT_GUIDE = {
               images: [{ id: "4.3", caption: "在 MT5 导航器中刷新 EA 列表" }],
               help: [{
                 title: "如果左侧没有“导航”窗口",
-                open: true,
+                open: false,
                 text: "在顶部“查看”菜单中打开“导航”，也可按 Ctrl+N 打开，然后在 EA 列表中刷新。这个窗口也称为“导航器”。",
                 images: [{ id: "4.3.1", caption: "在“查看”菜单中打开“导航”" }]
               }]
@@ -163,13 +163,13 @@ window.MT_GUIDE = {
               help: [
                 {
                   title: "如果“市场报价”中没有黄金",
-                  open: true,
+                  open: false,
                   text: "在“市场报价”窗口中右键，打开“交易品种”（Symbols），也可从“查看”菜单进入。搜索“XAUUSD”，找到对应的黄金品种后双击，将它加入报价列表，再打开该品种的图表。也可以从贵金属分类中查找，本截图中的分类为“Metals”，具体分类名称以当前服务器显示为准。",
                   images: [{ id: "4.3.2", caption: "在 MT5 的交易品种列表中显示黄金 XAUUSD" }]
                 },
                 {
                   title: "如果没有“市场报价”窗口",
-                  open: true,
+                  open: false,
                   text: "在顶部“查看”菜单中打开“市场报价”，也可按 Ctrl+M 打开交易品种报价列表。",
                   images: [{ id: "4.3.3", caption: "在“查看”菜单中打开市场报价" }]
                 }

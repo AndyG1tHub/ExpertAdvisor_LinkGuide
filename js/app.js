@@ -101,7 +101,7 @@
       const filename = window.MT_IMAGES?.[image.id];
       if (!filename) return `<figure class="screenshot"><div class="missing-image"><strong>截图待补充</strong><small>已预留 ${escape(image.id)} 的图片位置</small></div><figcaption><span>${escape(image.caption)}</span><code>${escape(image.id)}</code></figcaption></figure>`;
       const src = `assets/screenshots/${encodeURIComponent(filename)}`;
-      return `<figure class="screenshot"><div class="screenshot-frame"><button type="button" class="screenshot-trigger" data-image="${escape(src)}" data-caption="${escape(image.caption)}" aria-label="放大截图 ${escape(image.id)}：${escape(image.caption)}"><img src="${escape(src)}" alt="${escape(image.caption)}" loading="lazy"></button><div class="missing-image" hidden><strong>截图待补充</strong><small>已预留 ${escape(image.id)} 的图片位置</small></div></div><figcaption><span>${escape(image.caption)}</span><code>${escape(image.id)}</code></figcaption></figure>`;
+      return `<figure class="screenshot"><div class="screenshot-frame"><button type="button" class="screenshot-trigger" data-image="${escape(src)}" data-caption="${escape(image.caption)}" aria-label="放大截图 ${escape(image.id)}：${escape(image.caption)}"><img src="${escape(src)}" alt="${escape(image.caption)}" loading="eager"></button><div class="missing-image" hidden><strong>截图待补充</strong><small>已预留 ${escape(image.id)} 的图片位置</small></div></div><figcaption><span>${escape(image.caption)}</span><code>${escape(image.id)}</code></figcaption></figure>`;
     }).join("");
   }
   function hydrateImages() {

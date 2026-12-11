@@ -6,6 +6,7 @@
   --muted: #687281;
   --line: #e4e7ec;
   --canvas: #f7f8fa;
+  --page-gutter: clamp(16px, 3vw, 64px);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
   color: var(--ink);
   background: var(--canvas);
@@ -23,12 +24,12 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .skip-link:focus { top: 10px; }
 
 /* 02. 页头、环境选择与章节目录 */
-.topbar { border-bottom: 1px solid var(--line); background: white; padding: 16px max(24px, calc((100% - 1180px) / 2)); }
+.topbar { border-bottom: 1px solid var(--line); background: white; padding: 16px var(--page-gutter); }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 23px; font-weight: 700; }
 .brand-mark { width: 30px; height: 24px; color: var(--accent); }
 .brand-section { border-left: 1px solid var(--line); padding-left: 16px; margin-left: 8px; font-size: 14px; font-weight: 400; color: var(--muted); }
-main { max-width: 1228px; margin: 0 auto; padding: 28px 24px 40px; }
-.page-heading h1 { font-size: 28px; line-height: 1.4; font-weight: 650; }
+main { width: 100%; padding: 28px var(--page-gutter) 40px; }
+.page-heading h1 { font-size: clamp(28px, 2vw, 38px); line-height: 1.4; font-weight: 650; }
 .page-heading p { margin-top: 7px; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .environment { display: flex; flex-wrap: wrap; gap: 16px 32px; margin-top: 22px; }
 .picker-row { display: flex; align-items: center; gap: 12px; }
@@ -49,7 +50,7 @@ main { max-width: 1228px; margin: 0 auto; padding: 28px 24px 40px; }
 .guide-heading h2 { font-size: 21px; font-weight: 600; }
 .guide-heading > span { font-size: 12px; color: var(--muted); }
 .chapter-intro { font-size: 14px; line-height: 1.9; color: var(--muted); margin-top: 9px; }
-.guide-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); background: white; border: 1px solid var(--line); border-radius: 9px; margin-top: 18px; overflow: hidden; }
+.guide-layout { display: grid; grid-template-columns: clamp(220px, 16vw, 300px) minmax(0, 1fr); background: white; border: 1px solid var(--line); border-radius: 9px; margin-top: 18px; overflow: hidden; }
 .guide-layout.is-pending { grid-template-columns: 1fr; }
 .steps-panel { border-right: 1px solid var(--line); padding: 14px 10px; }
 .step-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
@@ -57,9 +58,9 @@ main { max-width: 1228px; margin: 0 auto; padding: 28px 24px 40px; }
 .step-button:hover { background: var(--canvas); }
 .step-button.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .step-number { font-size: 12px; font-variant-numeric: tabular-nums; flex-shrink: 0; }
-.instruction-panel { min-width: 0; padding: 26px 30px; }
+.instruction-panel { min-width: 0; padding: 26px clamp(20px, 2vw, 40px); }
 .instruction-panel h3 { font-size: 21px; line-height: 1.6; font-weight: 600; margin-bottom: 15px; }
-.instruction-copy p, .instruction-copy li { font-size: 16px; line-height: 1.95; overflow-wrap: anywhere; }
+.instruction-copy p, .instruction-copy li { font-size: clamp(16px, 1vw, 20px); line-height: 1.95; overflow-wrap: anywhere; }
 .instruction-copy p + p { margin-top: 10px; }
 .instruction-copy ul { padding-left: 22px; }
 .path-block { margin-top: 14px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 5px; background: var(--canvas); }
@@ -67,7 +68,7 @@ main { max-width: 1228px; margin: 0 auto; padding: 28px 24px 40px; }
 .tip { margin-top: 14px; font-size: 14px; color: var(--muted); line-height: 1.8; }
 .help-details { margin-top: 20px; padding-top: 17px; border-top: 1px solid var(--line); }
 summary { cursor: pointer; color: var(--muted); font-size: 15px; line-height: 1.8; }
-.help-details > p { margin-top: 10px; font-size: 16px; line-height: 1.95; }
+.help-details > p { margin-top: 10px; font-size: clamp(16px, 1vw, 20px); line-height: 1.95; }
 .pending-panel p { color: var(--muted); font-size: 15px; line-height: 1.9; }
 .pending-panel button { margin-top: 16px; }
 .button, .server-value button, #image-close { background: white; border: 1px solid var(--line); border-radius: 5px; padding: 8px 13px; font-size: 13px; }
@@ -81,19 +82,19 @@ summary { cursor: pointer; color: var(--muted); font-size: 15px; line-height: 1.
 /* 04. 截图与大图查看器；文件名和编号沿用原稿 */
 .screenshots { display: grid; gap: 17px; margin-top: 20px; }
 .screenshot { margin: 0; min-width: 0; }
-.screenshot-frame { border: 1px solid var(--line); border-radius: 5px; overflow: hidden; background: var(--canvas); }
-.screenshot-trigger { border: 0; background: transparent; width: 100%; display: flex; justify-content: center; padding: 12px; cursor: zoom-in; }
-.screenshot-trigger img { display: block; width: 100%; max-height: 420px; object-fit: contain; }
+.screenshot-frame { width: fit-content; max-width: 100%; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; background: var(--canvas); }
+.screenshot-trigger { border: 0; background: transparent; max-width: 100%; display: block; padding: 8px; cursor: zoom-in; }
+.screenshot-trigger img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(60dvh, 640px); object-fit: contain; }
 .screenshot figcaption { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; line-height: 1.7; color: var(--muted); padding-top: 7px; }
 .screenshot figcaption code { flex-shrink: 0; }
 .missing-image { display: grid; justify-items: center; gap: 7px; min-height: 120px; place-content: center; border: 1px dashed var(--line); color: var(--muted); }
 .missing-image strong { font-size: 14px; font-weight: 500; }
 .missing-image small { font-size: 12px; }
-.image-dialog { width: min(1280px, 94vw); max-height: 93dvh; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--canvas); }
+.image-dialog { width: fit-content; max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--canvas); }
 .image-dialog::backdrop { background: #172130bf; }
 .image-dialog-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 12px 16px; background: white; border-bottom: 1px solid var(--line); font-size: 14px; }
-.image-dialog-body { max-height: calc(93dvh - 70px); overflow: auto; padding: 15px; }
-.image-dialog-body img { display: block; max-width: 100%; height: auto; margin: auto; }
+.image-dialog-body { max-height: calc(100dvh - 102px); overflow: auto; padding: 10px; }
+.image-dialog-body img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 122px); object-fit: contain; margin: auto; }
 body:has(.image-dialog[open]) { overflow: hidden; }
 .toast { position: fixed; left: 50%; bottom: 24px; z-index: 30; max-width: calc(100vw - 32px); color: white; background: #273143; border-radius: 6px; padding: 11px 18px; font-size: 13px; opacity: 0; transform: translateX(-50%); pointer-events: none; }
 .toast.visible { opacity: 1; }
